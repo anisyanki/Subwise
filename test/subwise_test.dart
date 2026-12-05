@@ -66,8 +66,8 @@ void main() {
     final now = DateTime(2024, 3, 15).millisecondsSinceEpoch;
     final next = s.nextRenewalAfter(now);
     expect(next, greaterThan(now));
-    // 31 Jan -> 29/31 Feb handled by DateTime rollover, then March.
-    expect(DateTime.fromMillisecondsSinceEpoch(next).month, 3);
+    // 31 Jan -> Feb 31 rolls to Mar 2, still <= now -> Apr 2.
+    expect(DateTime.fromMillisecondsSinceEpoch(next).month, 4);
   });
 
   test('weekly renewal steps by 7 days', () {
@@ -91,7 +91,7 @@ void main() {
   test('format money', () {
     expect(formatMoney(1299, 'USD'), '\$12.99');
     expect(formatMoney(4500, 'QAR'), '45.00 ر.ق');
-    expect(formatMoney(100, 'JPY'), '¥1');
+    expect(formatMoney(100, 'JPY'), '¥100'); // JPY: 0 decimals, minor unit == yen
   });
 
   test('csv roundtrip', () {
